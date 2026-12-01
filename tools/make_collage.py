@@ -68,3 +68,14 @@ for i, (c, caption) in enumerate(crops):
     x += c.width + GAP
 out.save(ROOT / "docs" / "screenshots.png", optimize=True)
 print("wrote docs/screenshots.png", out.size)
+
+# One image per view for addon-site galleries, on the same dark background.
+gallery = ROOT / "docs" / "gallery"
+gallery.mkdir(exist_ok=True)
+for (name, _), (c, _) in zip(SHOTS, crops):
+    tile = Image.new("RGB", (c.width + 2 * PAD, c.height + 2 * PAD), (22, 27, 34))
+    mask = Image.new("L", c.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, c.width - 1, c.height - 1), 10, fill=255)
+    tile.paste(c, (PAD, PAD), mask)
+    tile.save(gallery / name, optimize=True)
+print("wrote docs/gallery/")
