@@ -27,7 +27,7 @@ warn() { printf '    \033[33m!!\033[0m  %s\n' "$*"; }
 die()  { printf '\n\033[1;31mWhisperDeck was not installed: %s\033[0m\n' "$*"; exit 1; }
 ask()  { local answer; read -r -p "$1" answer </dev/tty; printf '%s' "$answer"; }
 
-printf '\033[1mWhisperDeck installer\033[0m: speak your WoW: Forever chat on the Steam Deck.\n'
+printf '\033[1mWhisperDeck installer\033[0m: voice-to-text chat for WoW: Forever on the Steam Deck.\n'
 
 [ "$(id -u)" -ne 0 ] || die "run this as your normal user (deck), not with sudo."
 command -v podman >/dev/null || die "podman is missing. It comes with SteamOS 3.5 and later: update SteamOS first."

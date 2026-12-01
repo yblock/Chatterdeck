@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: WhisperDeck
-## Notes: Speak your chat messages. A microphone button by the chat box records you, a voice service on your Steam Deck writes out what you said, and you send it to the channel or friend you picked.
+## Notes: Voice-to-text chat for the Steam Deck. A microphone button by the chat box records you, a voice service on your Steam Deck writes out what you said, and you send it to the channel or friend you picked.
 ## Author: BorkMcGork
 ## Version: 0.1.0
 ## Category: Chat

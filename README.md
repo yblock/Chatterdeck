@@ -1,8 +1,9 @@
 # WhisperDeck
 
-Speak your **WoW: Forever** chat on the **Steam Deck**. Tap the microphone by
-the chat box, pick where it goes (Say, Party, Guild, a channel, or a whisper to
-an online friend or a recent ally), talk, check the text, and send it.
+Voice-to-text chat for **WoW: Forever** on the **Steam Deck**. Tap the
+microphone by the chat box, pick where your message goes (Say, Party, Guild, a
+channel, or a whisper to an online friend or a recent ally), talk, check the
+text, and send it.
 
 Everything runs on your Deck. The speech-to-text model is
 [whisper.cpp](https://github.com/ggml-org/whisper.cpp), running offline in a
