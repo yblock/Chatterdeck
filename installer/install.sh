@@ -91,6 +91,7 @@ if [ -f "$OLD_UNIT" ] || [ -d "$OLD_CONF" ]; then
     podman rm -f whisperdeck >/dev/null 2>&1
     rm -f "$OLD_UNIT"
     systemctl --user daemon-reload
+    systemctl --user reset-failed whisperdeck.service >/dev/null 2>&1
     mkdir -p "$CONF_DIR" "$DATA_DIR/models"
     [ -f "$OLD_CONF/mic-state.txt" ] && mv "$OLD_CONF/mic-state.txt" "$CONF_DIR/"
     [ -f "$OLD_CONF/history.txt" ] && [ ! -f "$CONF_DIR/history.txt" ] && mv "$OLD_CONF/history.txt" "$CONF_DIR/"
