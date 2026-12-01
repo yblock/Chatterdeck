@@ -326,7 +326,9 @@ end
 
 local panel = CreateFrame("Frame", "WhisperDeckPanel", UIParent, "BackdropTemplate")
 panel:SetWidth(PANEL_WIDTH)
-panel:SetFrameStrata("DIALOG")
+-- Above the chat window: in the controller interface the active chat box sits
+-- in the DIALOG layer and its text drew over the panel.
+panel:SetFrameStrata("FULLSCREEN_DIALOG")
 panel:SetClampedToScreen(true)
 panel:EnableMouse(true)
 panel:SetBackdrop({
@@ -335,7 +337,7 @@ panel:SetBackdrop({
 	edgeSize = 14,
 	insets = { left = 3, right = 3, top = 3, bottom = 3 },
 })
-panel:SetBackdropColor(0.05, 0.05, 0.07, 0.94)
+panel:SetBackdropColor(0.05, 0.05, 0.07, 1)
 panel:SetBackdropBorderColor(0.85, 0.7, 0.35, 1)
 panel:Hide()
 
@@ -840,11 +842,13 @@ local function Row(i)
 	return r
 end
 
-function WD.ShowWhisper()
+-- friends and allies are only passed in by /wd demo (made-up names).
+function WD.ShowWhisper(friends, allies)
 	SetState("whisper")
+	whisper.back:SetScript("OnClick", function() ShowChoose() end)
 	for _, r in ipairs(whisper.rows) do r:Hide() end
 	for _, h in ipairs(whisper.headers) do h:Hide() end
-	Try(C_FriendList.ShowFriends)
+	if not friends then Try(C_FriendList.ShowFriends) end   -- demo lists need no refresh
 
 	local y, rowIndex = 0, 0
 	local function section(headerIndex, title, list, emptyText)
@@ -885,8 +889,9 @@ function WD.ShowWhisper()
 		y = y + 8
 	end
 
-	section(1, "Friends online", FriendTargets(), "Nobody online")
-	local allies, note = AllyTargets()
+	section(1, "Friends online", friends or FriendTargets(), "Nobody online")
+	local note
+	if not allies then allies, note = AllyTargets() end
 	section(2, "Recent allies", allies, note or "")
 
 	whisper.content:SetHeight(math.max(y, 10))
@@ -1035,6 +1040,8 @@ SlashCmdList.WHISPERDECK = function(msg)
 	elseif msg == "show" then
 		PlaceMic()
 		mic:Show()
+	elseif msg:find("^demo") then
+		WD.Demo(msg:match("^demo%s*(%S*)"))
 	elseif msg == "sound" then
 		if WhisperDeckDB.gameSound == "on" then
 			WhisperDeckDB.gameSound = nil
@@ -1051,4 +1058,58 @@ SlashCmdList.WHISPERDECK = function(msg)
 		Print("/wd sound - mute game sound while you speak, or not (muted by default)")
 		Print("/wd hide, /wd show - hide or show the microphone button")
 	end
+end
+
+------------------------------------------------------------------------------
+-- /wd demo <page>: the panel with made-up names and text, for screenshots.
+-- Nothing is recorded or sent: the buttons only close the panel.
+------------------------------------------------------------------------------
+
+function WD.Demo(page)
+	local close = function() panel:Hide(); SetState("idle") end
+	panel:ClearAllPoints()
+	panel:SetPoint("BOTTOMLEFT", mic, "TOPLEFT", 0, 6)
+	panel:Show()
+	box:ClearFocus()
+	talk.words:Hide()
+	if page == "whisper" then
+		WD.ShowWhisper({
+			{ kind = "whisper", name = "Bold-Bear", label = "Bold Bear", detail = "Ironforge" },
+			{ kind = "whisper", name = "Mira-Dawn", label = "Mira Dawn", detail = "Wetlands" },
+			{ kind = "bnet", id = 0, label = "Sunny", detail = "Kael Swift" },
+		}, {
+			{ kind = "whisper", name = "Rook-Stone", label = "Rook Stone", detail = "Deadmines" },
+			{ kind = "whisper", name = "Tamsin-Vale", label = "Tamsin Vale", detail = "Westfall" },
+			{ kind = "whisper", name = "Ivy-Thorn", label = "Ivy Thorn", offline = true },
+		})
+		-- Out of the "whisper" state, so arriving friend data can't redraw the
+		-- list with real names.
+		SetState("demo")
+		for _, r in ipairs(whisper.rows) do r:SetScript("OnClick", close) end
+		whisper.back:SetScript("OnClick", close)
+		return
+	end
+	if page ~= "listen" and page ~= "review" and page ~= "command" then
+		ShowChoose()
+		for _, b in ipairs(choose.buttons) do b:SetScript("OnClick", close) end
+		return
+	end
+	target = { kind = "chat", chatType = "PARTY", label = PARTY or "Party" }
+	SetState("demo")
+	if page == "listen" then
+		talk.boxFrame:Hide()
+		ShowPage("talk", TargetTitle(target), 30 + BUTTON_HEIGHT + 6)
+		talk.status:SetText("|cff66ff66Listening|r - speak now")
+		talk.timer:SetText("14 s left")
+		mic.icon:SetVertexColor(1, 0.25, 0.25)
+		TalkButtons({ DONE or "Done", close }, nil, { CANCEL or "Cancel", close })
+		return
+	end
+	local command = page == "command"
+	talk.boxFrame:Show()
+	box:SetText(command and "/bzm route log" or "Heading to the Deadmines in 5, anyone want to come?")
+	ShowPage("talk", TargetTitle(target), 26 + 92 + 8 + BUTTON_HEIGHT + 4)
+	talk.timer:SetText("")
+	talk.status:SetText(command and "Run this command?" or "Send this?")
+	TalkButtons({ command and "Run" or "Send", close }, { "Retry", close }, { CANCEL or "Cancel", close })
 end

@@ -5,6 +5,8 @@ microphone by the chat box, pick where your message goes (Say, Party, Guild, a
 channel, or a whisper to an online friend or a recent ally), talk, check the
 text, and send it.
 
+![WhisperDeck on the Steam Deck: picking where a message goes, whispering a friend, talking, checking the text before sending, and running a slash command](docs/screenshots.png)
+
 Everything runs on your Deck. The speech-to-text model is
 [whisper.cpp](https://github.com/ggml-org/whisper.cpp), running offline in a
 container with no network access: your voice never leaves the Deck.
