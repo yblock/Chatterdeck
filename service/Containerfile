@@ -31,7 +31,8 @@ COPY --from=build /models /models
 COPY whisperdeckd.py commands.py entrypoint.sh /app/
 RUN chmod +x /app/entrypoint.sh /app/whisperdeckd.py
 ENV PYTHONUNBUFFERED=1
-LABEL org.opencontainers.image.title="WhisperDeck voice service" \
+LABEL org.opencontainers.image.source="https://github.com/yblock/WhisperDeck" \
+      org.opencontainers.image.title="WhisperDeck voice service" \
       org.opencontainers.image.description="Local speech-to-text for the WhisperDeck WoW addon on the Steam Deck" \
       org.opencontainers.image.licenses="MIT"
 ENTRYPOINT ["/app/entrypoint.sh"]
