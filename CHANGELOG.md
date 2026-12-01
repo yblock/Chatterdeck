@@ -1,0 +1,26 @@
+# Changelog
+
+## 0.1.1
+
+- The voice service is now downloaded ready-made (about 350 MB) instead of
+  being built on the Deck, so installing takes a couple of minutes instead of
+  about ten.
+- The panel now always draws above the chat window. With the controller
+  interface on, the chat box's text used to show through it.
+- The panel's background is solid.
+- If the service can't be downloaded, the installer keeps the one already on
+  the Deck instead of building a new one.
+- README: screenshots of each step.
+- New tagline: voice-to-text chat for WoW: Forever on the Steam Deck.
+
+## 0.1.0
+
+- First release: the mic button by the chat box, picking where a message goes
+  (Say, Yell, Party, Raid, Instance, Guild, numbered channels, or a whisper to
+  an online friend or a recent ally), listening, checking the text, and
+  sending it.
+- Spoken slash commands ("slash reload"), matched to the commands your game
+  and addons really have. Protected commands (combat, /logout, /quit, guild
+  management) and Lua commands are never run by voice.
+- Offline speech-to-text with whisper.cpp in a container, a one-file
+  installer and an uninstaller.
