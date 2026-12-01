@@ -6,6 +6,7 @@
 ## Category: Chat
 ## IconTexture: Interface\AddOns\Chatterdeck\Media\icon
 ## X-Website: https://github.com/yblock/Chatterdeck
+## X-Wago-ID: EGPaM5N1
 ## SavedVariables: ChatterdeckDB
 
 Chatterdeck.lua
