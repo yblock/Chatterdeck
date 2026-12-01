@@ -2,7 +2,7 @@
 
     python tools/test_matcher.py "D:/World of Warcraft/_forever_"
 
-Each case is (what the speech model wrote, what WhisperDeck should produce).
+Each case is (what the speech model wrote, what Chatterdeck should produce).
 The game folder supplies the addons' commands; the cases expect Better Zone
 Map's /bzm and Questie's /questie to be installed.
 """

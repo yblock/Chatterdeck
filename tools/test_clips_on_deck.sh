@@ -5,11 +5,11 @@
 set -euo pipefail
 HOST="${1:?usage: test_clips_on_deck.sh deck@<your-deck-address>}"
 cd "$(dirname "$0")"
-tar -cf - clips | ssh "$HOST" 'rm -rf /tmp/wd-clips && mkdir /tmp/wd-clips && tar -C /tmp/wd-clips -xf - &&
-podman cp /tmp/wd-clips/clips whisperdeck:/tmp/ &&
-podman exec -w /app whisperdeck python3 -c "
+tar -cf - clips | ssh "$HOST" 'rm -rf /tmp/chatter-clips && mkdir /tmp/chatter-clips && tar -C /tmp/chatter-clips -xf - &&
+podman cp /tmp/chatter-clips/clips chatterdeck:/tmp/ &&
+podman exec -w /app chatterdeck python3 -c "
 import glob, os, time, wave
-import whisperdeckd as w
+import chatterdeckd as w
 from commands import Commands
 w.COMMANDS = Commands(\"/wow\", \"/tmp\"); w.COMMANDS.refresh(force=True)
 w.log = lambda *a: None

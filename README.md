@@ -1,11 +1,13 @@
-# WhisperDeck
+# Chatterdeck
+
+*(Formerly WhisperDeck.)*
 
 Voice-to-text chat for **WoW: Forever** on the **Steam Deck**. Tap the
 microphone by the chat box, pick where your message goes (Say, Party, Guild, a
 channel, or a whisper to an online friend or a recent ally), talk, check the
 text, and send it.
 
-![WhisperDeck on the Steam Deck: picking where a message goes, whispering a friend, talking, checking the text before sending, and running a slash command](docs/screenshots.png)
+![Chatterdeck on the Steam Deck: picking where a message goes, whispering a friend, talking, checking the text before sending, and running a slash command](docs/screenshots.png)
 
 Everything runs on your Deck. The speech-to-text model is
 [whisper.cpp](https://github.com/ggml-org/whisper.cpp), running offline in a
@@ -15,15 +17,15 @@ container with no network access: your voice never leaves the Deck.
 
 1. Switch the Deck to **Desktop Mode**.
 2. Download
-   [**WhisperDeck-Installer.desktop**](https://github.com/yblock/WhisperDeck/releases/latest/download/WhisperDeck-Installer.desktop)
+   [**Chatterdeck-Installer.desktop**](https://github.com/yblock/Chatterdeck/releases/latest/download/Chatterdeck-Installer.desktop)
    and double-click it (choose **Continue** or **Execute** if asked).
-3. When it says *WhisperDeck is installed*, go back to Game Mode and start (or
+3. When it says *Chatterdeck is installed*, go back to Game Mode and start (or
    fully restart) WoW: Forever.
 
 Prefer a terminal? In Konsole:
 
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/yblock/WhisperDeck/main/installer/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/yblock/Chatterdeck/main/installer/install.sh)
 ```
 
 The installer finds the game (internal storage or SD card), adds the addon,
@@ -44,24 +46,24 @@ log"*). Commands the game protects (combat commands such as `/cast`, `/use`,
 `/target`, plus `/logout`, `/quit`, guild management) and Lua commands (`/run`,
 `/script`) are never run by voice.
 
-In-game commands: `/wd test` (check everything is connected), `/wd sound`
-(keep game sound on while you talk), `/wd hide` and `/wd show`.
+In-game commands: `/chatter test` (check everything is connected), `/chatter sound`
+(keep game sound on while you talk), `/chatter hide` and `/chatter show`.
 
 ## Settings
 
-`~/.config/whisperdeck/whisperdeck.conf`, then
-`systemctl --user restart whisperdeck`.
+`~/.config/chatterdeck/chatterdeck.conf`, then
+`systemctl --user restart chatterdeck`.
 
 For better accuracy (about three times slower), install the larger model:
 
 ```sh
-WD_MODEL=small.en bash <(curl -fsSL https://raw.githubusercontent.com/yblock/WhisperDeck/main/installer/install.sh)
+CD_MODEL=small.en bash <(curl -fsSL https://raw.githubusercontent.com/yblock/Chatterdeck/main/installer/install.sh)
 ```
 
 ## Uninstall
 
 Download
-[**WhisperDeck-Uninstaller.desktop**](https://github.com/yblock/WhisperDeck/releases/latest/download/WhisperDeck-Uninstaller.desktop)
+[**Chatterdeck-Uninstaller.desktop**](https://github.com/yblock/Chatterdeck/releases/latest/download/Chatterdeck-Uninstaller.desktop)
 and double-click it in Desktop Mode, or run `installer/uninstall.sh`. It removes
 the service, the addon, and the settings, and puts the microphone back the way
 it was.
@@ -84,7 +86,7 @@ while you talk.
 
 ## Is this allowed?
 
-WhisperDeck uses only the normal addon API, never reads or changes the game's
+Chatterdeck uses only the normal addon API, never reads or changes the game's
 memory or files, and never acts without your tap: it's dictation, like any
 speech-to-text tool. Protected game commands are blocked so it can't be used to
 play the game by voice. This is not legal advice; Blizzard's End User License
@@ -93,20 +95,20 @@ Agreement and in-game policies have the final word.
 ## Building it yourself
 
 The service image is built by GitHub Actions (`.github/workflows/image.yml`)
-from `service/`. To build it on the Deck instead: `WD_BUILD=1 bash
+from `service/`. To build it on the Deck instead: `CD_BUILD=1 bash
 installer/install.sh` from a clone of this repository (about 10 minutes).
 
 ## Tools
 
-`tools/` holds what's used to build and check WhisperDeck on a PC:
+`tools/` holds what's used to build and check Chatterdeck on a PC:
 `check_lua.py` (Lua syntax), `test_matcher.py` and `test_signals.py` (the
 service's command matching and signal reading), `test_clips_on_deck.sh` (the
 spoken clips in `tools/clips` through a running Deck), `make_icon.py`,
-`make_collage.py` (README screenshots from `/wd demo` views) and
+`make_collage.py` (README screenshots from `/chatter demo` views) and
 `build_zip.py` (the addon zip for addon sites).
 
 ## Credits
 
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT) and OpenAI's
   Whisper models (MIT).
-- WhisperDeck is MIT licensed; see [LICENSE](LICENSE).
+- Chatterdeck is MIT licensed; see [LICENSE](LICENSE).

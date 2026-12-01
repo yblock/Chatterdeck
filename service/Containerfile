@@ -1,4 +1,4 @@
-# WhisperDeck voice service: whisper.cpp speech-to-text plus the signal watcher.
+# Chatterdeck voice service: whisper.cpp speech-to-text plus the signal watcher.
 #
 # Built by GitHub Actions and published to ghcr.io, so a Steam Deck only has to
 # download it. Every Steam Deck (LCD and OLED) has the same Zen 2 processor, so
@@ -17,7 +17,7 @@ RUN cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
         -DGGML_AVX512=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON \
     && cmake --build build -j "$(nproc)" --target whisper-server
 # The quick model is built in. The more accurate small.en is an optional
-# download the installer puts in ~/.local/share/whisperdeck/models.
+# download the installer puts in ~/.local/share/chatterdeck/models.
 RUN mkdir /models \
     && curl -fL -o /models/ggml-base.en.bin \
         https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
@@ -28,11 +28,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /src/build/bin/whisper-server /usr/local/bin/whisper-server
 COPY --from=build /models /models
-COPY whisperdeckd.py commands.py entrypoint.sh /app/
-RUN chmod +x /app/entrypoint.sh /app/whisperdeckd.py
+COPY chatterdeckd.py commands.py entrypoint.sh /app/
+RUN chmod +x /app/entrypoint.sh /app/chatterdeckd.py
 ENV PYTHONUNBUFFERED=1
-LABEL org.opencontainers.image.source="https://github.com/yblock/WhisperDeck" \
-      org.opencontainers.image.title="WhisperDeck voice service" \
-      org.opencontainers.image.description="Local speech-to-text for the WhisperDeck WoW addon on the Steam Deck" \
+LABEL org.opencontainers.image.source="https://github.com/yblock/Chatterdeck" \
+      org.opencontainers.image.title="Chatterdeck voice service" \
+      org.opencontainers.image.description="Local speech-to-text for the Chatterdeck WoW addon on the Steam Deck" \
       org.opencontainers.image.licenses="MIT"
 ENTRYPOINT ["/app/entrypoint.sh"]

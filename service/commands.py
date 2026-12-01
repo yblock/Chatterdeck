@@ -1,13 +1,13 @@
-"""Slash command knowledge for WhisperDeck: which commands exist, the words
+"""Slash command knowledge for Chatterdeck: which commands exist, the words
 each addon's commands take, and the commands you've run before. Used to hint
 the speech model and to snap a misheard command to the closest real one.
 
 Sources:
-- WTF/Account/*/SavedVariables/WhisperDeck.lua: every slash command the game
+- WTF/Account/*/SavedVariables/Chatterdeck.lua: every slash command the game
   knew at your last logout or /reload (the addon writes it).
 - Interface/AddOns/*/*.lua: each addon's own commands (SLASH_X = "/x") and the
   words its command handler compares against (cmd == "route").
-- history.txt in the config folder: commands you ran through WhisperDeck.
+- history.txt in the config folder: commands you ran through Chatterdeck.
 """
 
 import difflib
@@ -89,7 +89,7 @@ def rhyme_key(word):
 
 
 def spelled(name):
-    """Names said letter by letter, like "bzm", "rxp" or "wd": no vowels.
+    """Names said letter by letter, like "bzm", "rxp" or "dj": no vowels.
     Names with a vowel ("camp", "inv") are said as words."""
     return len(name) <= 5 and not any(ch in "aeiouy" for ch in name)
 
@@ -149,7 +149,7 @@ class Commands:
         self.scanned = time.time()
         known, addon, words, blocked = set(BASICS), set(), {}, set(BLOCKED)
         for path in glob.glob(os.path.join(self.wow_dir, "WTF", "Account", "*",
-                                           "SavedVariables", "WhisperDeck.lua")):
+                                           "SavedVariables", "Chatterdeck.lua")):
             try:
                 text = open(path, encoding="utf-8", errors="replace").read()
             except OSError:

@@ -1,11 +1,11 @@
 """Builds docs/screenshots.png, the README collage, from full-screen Deck
-screenshots of `/wd demo` views in docs/raw/ (1280x800; not committed, since
+screenshots of `/chatter demo` views in docs/raw/ (1280x800; not committed, since
 they show the player's character and quest log). Each is cropped to the panel
 and the mic button.
 
-    1-choose.png   /wd demo           4-review.png   /wd demo review
-    2-whisper.png  /wd demo whisper   5-command.png  /wd demo command
-    3-listen.png   /wd demo listen
+    1-choose.png   /chatter demo           4-review.png   /chatter demo review
+    2-whisper.png  /chatter demo whisper   5-command.png  /chatter demo command
+    3-listen.png   /chatter demo listen
 
     python tools/make_collage.py
 """

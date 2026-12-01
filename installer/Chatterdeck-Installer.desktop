@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Install Chatterdeck
+Comment=Install or update Chatterdeck, voice-to-text chat for WoW: Forever
+Icon=audio-input-microphone
+Type=Application
+Terminal=false
+Exec=konsole -e bash -c "curl -fsSL https://raw.githubusercontent.com/yblock/Chatterdeck/main/installer/install.sh -o /tmp/chatterdeck-install.sh && bash /tmp/chatterdeck-install.sh; echo; read -n 1 -s -r -p 'Press any key to close this window.'"

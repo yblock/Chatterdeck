@@ -1,7 +1,0 @@
-[Desktop Entry]
-Name=Install WhisperDeck
-Comment=Install or update WhisperDeck, voice-to-text chat for WoW: Forever
-Icon=audio-input-microphone
-Type=Application
-Terminal=false
-Exec=konsole -e bash -c "curl -fsSL https://raw.githubusercontent.com/yblock/WhisperDeck/main/installer/install.sh -o /tmp/whisperdeck-install.sh && bash /tmp/whisperdeck-install.sh; echo; read -n 1 -s -r -p 'Press any key to close this window.'"

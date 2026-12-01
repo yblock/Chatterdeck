@@ -1,5 +1,5 @@
-"""Draws the WhisperDeck icon: docs/icon.png (400 px, for addon sites) and
-WhisperDeck/Media/icon.tga (64 px, for the game's addon list).
+"""Draws the Chatterdeck icon: docs/icon.png (400 px, for addon sites) and
+Chatterdeck/Media/icon.tga (64 px, for the game's addon list).
 
     python tools/make_icon.py
 """
@@ -28,6 +28,6 @@ for r, width in ((300, 30), (380, 26)):                                         
     d.arc((cx - r, 410 - r, cx + r, 410 + r), 140, 220, fill=blue, width=width)
 
 img.resize((400, 400), Image.LANCZOS).save(ROOT / "docs" / "icon.png")
-(ROOT / "WhisperDeck" / "Media").mkdir(exist_ok=True)
-img.resize((64, 64), Image.LANCZOS).save(ROOT / "WhisperDeck" / "Media" / "icon.tga")
-print("wrote docs/icon.png and WhisperDeck/Media/icon.tga")
+(ROOT / "Chatterdeck" / "Media").mkdir(exist_ok=True)
+img.resize((64, 64), Image.LANCZOS).save(ROOT / "Chatterdeck" / "Media" / "icon.tga")
+print("wrote docs/icon.png and Chatterdeck/Media/icon.tga")

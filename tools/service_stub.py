@@ -21,5 +21,5 @@ def load_service():
         evdev.ecodes = codes
         sys.modules["evdev"] = evdev
     sys.path.insert(0, str(ROOT / "service"))
-    import whisperdeckd
-    return whisperdeckd
+    import chatterdeckd
+    return chatterdeckd

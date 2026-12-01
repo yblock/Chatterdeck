@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+- **WhisperDeck is now Chatterdeck.** The old name was already taken on
+  CurseForge by an unrelated addon, and both would have installed into the
+  same folder.
+- The command is now `/chatter` (or `/chatterdeck`); `/wd` is gone.
+- The installer moves an old WhisperDeck install over: it removes the old
+  service and addon folder (only this addon's, never the other WhisperDeck)
+  and keeps your settings, command history and downloaded models.
+- The GitHub repository is now github.com/yblock/Chatterdeck; the old address
+  forwards there.
+
 ## 0.1.2
 
 - Until the voice service has answered once, the channel picker says the

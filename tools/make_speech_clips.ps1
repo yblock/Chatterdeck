@@ -7,7 +7,7 @@ New-Item -ItemType Directory -Force $dir | Out-Null
 $phrases = [ordered]@{
     "bzm1" = "slash B Z M route log"
     "bzm2" = "slash bzm route log"
-    "wd" = "slash W D test"
+    "chatter" = "slash chatter test"
     "questie" = "slash questie"
     "reload" = "slash reload"
     "rxp" = "slash R X P"

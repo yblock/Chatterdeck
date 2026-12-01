@@ -1,11 +1,11 @@
-# WhisperDeck — CurseForge text
+# Chatterdeck — CurseForge text
 
-CurseForge hosts the addon only (`python tools/build_zip.py` → `dist/WhisperDeck-<version>.zip`).
+CurseForge hosts the addon only (`python tools/build_zip.py` → `dist/Chatterdeck-<version>.zip`).
 The voice service is installed on the Deck from GitHub; the page says so up front.
 
 - Category: Chat & Communication. License: MIT. Game version: WoW: Forever (1.60.1).
 - Logo: `docs/icon.png` (400x400).
-- Source: https://github.com/yblock/WhisperDeck · Issues: https://github.com/yblock/WhisperDeck/issues
+- Source: https://github.com/yblock/Chatterdeck · Issues: https://github.com/yblock/Chatterdeck/issues
 
 ## Media images (gallery order; title, then description)
 
@@ -19,21 +19,21 @@ Files are in `docs/gallery/` (made by `tools/make_collage.py`). The README colla
 
 ## Summary (short field)
 
-Voice-to-text chat for the Steam Deck: tap the mic by the chat box, talk, check the text, and send it to any channel, friend or recent ally. Needs the free WhisperDeck voice service on your Deck.
+Voice-to-text chat for the Steam Deck: tap the mic by the chat box, talk, check the text, and send it to any channel, friend or recent ally. Needs the free Chatterdeck voice service on your Deck.
 
 ## Description
 
-**WhisperDeck** lets you talk instead of type in WoW: Forever on the **Steam Deck**. Tap the microphone button by the chat box, pick where your message goes, say it, check the text, and send it.
+**Chatterdeck** lets you talk instead of type in WoW: Forever on the **Steam Deck**. Tap the microphone button by the chat box, pick where your message goes, say it, check the text, and send it.
 
 ### Before you install: this needs the voice service
 
 The speech-to-text runs on your Steam Deck, outside the game: addons can't use the microphone. **This download is only the addon.** Install the voice service once, in Desktop Mode, with the one-click installer from GitHub:
 
-**https://github.com/yblock/WhisperDeck**
+**https://github.com/yblock/Chatterdeck**
 
 The installer also installs this addon, so on a Deck you don't need this CurseForge download at all; it's here for addon managers and updates. Until the service has answered once, the addon's panel reminds you where to get it.
 
-WhisperDeck is made for SteamOS. It doesn't work on Windows.
+Chatterdeck is made for SteamOS. It doesn't work on Windows.
 
 ### What it does
 
@@ -51,14 +51,14 @@ The speech model ([whisper.cpp](https://github.com/ggml-org/whisper.cpp)) runs o
 
 ### Safe by design
 
-WhisperDeck only uses the normal addon interface and never reads or changes the game. It types what you said, like any dictation tool, and every message or command needs your tap. Protected game commands (combat commands such as `/cast`, `/use` and `/target`, plus `/logout`, `/quit` and guild management) and Lua commands are never run by voice.
+Chatterdeck only uses the normal addon interface and never reads or changes the game. It types what you said, like any dictation tool, and every message or command needs your tap. Protected game commands (combat commands such as `/cast`, `/use` and `/target`, plus `/logout`, `/quit` and guild management) and Lua commands are never run by voice.
 
 ### Commands
 
-- `/wd test`: check that the addon and the voice service are connected
-- `/wd sound`: keep game sound on while you talk (it turns down by default)
-- `/wd hide`, `/wd show`: hide or show the mic button
+- `/chatter test`: check that the addon and the voice service are connected
+- `/chatter sound`: keep game sound on while you talk (it turns down by default)
+- `/chatter hide`, `/chatter show`: hide or show the mic button
 
 ### Questions and bugs
 
-Open an issue on GitHub: https://github.com/yblock/WhisperDeck/issues
+Open an issue on GitHub: https://github.com/yblock/Chatterdeck/issues

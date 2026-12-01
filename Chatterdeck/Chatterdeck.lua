@@ -1,4 +1,4 @@
--- WhisperDeck: speak chat messages on a Steam Deck.
+-- Chatterdeck: speak chat messages on a Steam Deck.
 --
 -- How it talks to the voice service: an addon can't open files, sockets or the
 -- microphone, but it can take a screenshot. To send a command, the addon shows
@@ -13,8 +13,8 @@
 
 local ADDON_NAME = ...
 
-local WD = {}
-_G.WhisperDeck = WD
+local CD = {}
+_G.Chatterdeck = CD
 
 -- Sized for fingers on the Deck's touchscreen.
 local PANEL_WIDTH = 320
@@ -39,7 +39,7 @@ local COLORS = {
 }
 
 local function Print(msg)
-	DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffWhisperDeck|r: " .. tostring(msg))
+	DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffChatterdeck|r: " .. tostring(msg))
 end
 
 local function Try(fn, ...)
@@ -292,7 +292,7 @@ end
 -- Microphone button by the chat box
 ------------------------------------------------------------------------------
 
-local mic = CreateFrame("Button", "WhisperDeckButton", UIParent)
+local mic = CreateFrame("Button", "ChatterdeckButton", UIParent)
 mic:SetSize(27, 26)
 mic:SetHitRectInsets(-6, -4, -10, -4)  -- a bigger target for a finger
 mic:SetFrameStrata("MEDIUM")
@@ -324,7 +324,7 @@ end
 -- The panel
 ------------------------------------------------------------------------------
 
-local panel = CreateFrame("Frame", "WhisperDeckPanel", UIParent, "BackdropTemplate")
+local panel = CreateFrame("Frame", "ChatterdeckPanel", UIParent, "BackdropTemplate")
 panel:SetWidth(PANEL_WIDTH)
 -- Above the chat window: in the controller interface the active chat box sits
 -- in the DIALOG layer and its text drew over the panel.
@@ -388,8 +388,8 @@ choose.setup = choose:CreateFontString(nil, "OVERLAY", "GameFontDisable")
 choose.setup:SetPoint("BOTTOMLEFT", 2, 0)
 choose.setup:SetPoint("BOTTOMRIGHT", -2, 0)
 choose.setup:SetJustifyH("LEFT")
-choose.setup:SetText("Needs the WhisperDeck voice service on your Steam Deck. "
-	.. "Install it from |cffffffffgithub.com/yblock/WhisperDeck|r")
+choose.setup:SetText("Needs the Chatterdeck voice service on your Steam Deck. "
+	.. "Install it from |cffffffffgithub.com/yblock/Chatterdeck|r")
 
 ---------------------------------------------------------------- whisper page
 
@@ -426,7 +426,7 @@ talk.boxFrame:SetBackdrop({
 talk.boxFrame:SetBackdropColor(0, 0, 0, 0.6)
 talk.boxFrame:SetBackdropBorderColor(0.4, 0.4, 0.45, 1)
 
-local box = CreateFrame("EditBox", "WhisperDeckEditBox", talk.boxFrame)
+local box = CreateFrame("EditBox", "ChatterdeckEditBox", talk.boxFrame)
 box:SetMultiLine(true)
 box:SetAutoFocus(false)
 box:SetMaxLetters(255)
@@ -508,16 +508,16 @@ local Actions = {}
 local QUIET_VOLUME = 0.01
 local Quiet = {}
 function Quiet.On()
-	if WhisperDeckDB.gameSound == "on" or WhisperDeckDB.savedVolume then return end
+	if ChatterdeckDB.gameSound == "on" or ChatterdeckDB.savedVolume then return end
 	local volume = GetCVar("Sound_MasterVolume")
 	if not volume or (tonumber(volume) or 0) <= QUIET_VOLUME then return end
-	WhisperDeckDB.savedVolume = volume
+	ChatterdeckDB.savedVolume = volume
 	pcall(SetCVar, "Sound_MasterVolume", QUIET_VOLUME)
 end
 function Quiet.Off()
-	local volume = WhisperDeckDB.savedVolume
+	local volume = ChatterdeckDB.savedVolume
 	if not volume then return end
-	WhisperDeckDB.savedVolume = nil
+	ChatterdeckDB.savedVolume = nil
 	pcall(SetCVar, "Sound_MasterVolume", volume)
 end
 
@@ -606,10 +606,10 @@ function Actions.Listen()
 	TalkButtons({ DONE or "Done", function() Actions.Stop() end },
 		nil,
 		{ CANCEL or "Cancel", function() Actions.Close() end })
-	WD.CheckReady()
+	CD.CheckReady()
 end
 
-function WD.CheckReady()
+function CD.CheckReady()
 	if state == "starting" and rec.readyAt and GetTime() >= rec.readyAt then
 		SetState("listening")
 		talk.status:SetText("|cff66ff66Listening|r - speak now")
@@ -661,8 +661,8 @@ function Actions.Review(timedOut)
 		talk.status:SetText("Didn't catch that.")
 	elseif target.kind == "test" then
 		talk.status:SetText("|cff66ff66The voice service answered.|r")
-	elseif text:sub(1, 1) == "/" and WD.IsBlocked(text) then
-		talk.status:SetText("|cffff6666WhisperDeck doesn't run combat or protected commands.|r")
+	elseif text:sub(1, 1) == "/" and CD.IsBlocked(text) then
+		talk.status:SetText("|cffff6666Chatterdeck doesn't run combat or protected commands.|r")
 	elseif text:sub(1, 1) == "/" then
 		talk.status:SetText("Run this command?")
 	else
@@ -674,7 +674,7 @@ function Actions.Review(timedOut)
 	talk.heard = text
 	local isCommand = text:sub(1, 1) == "/"
 	TalkButtons({ isCommand and "Run" or "Send", function() Actions.Send() end,
-			text ~= "" and target.kind ~= "test" and not (isCommand and WD.IsBlocked(text)) },
+			text ~= "" and target.kind ~= "test" and not (isCommand and CD.IsBlocked(text)) },
 		{ "Retry", function() Actions.Listen() end, target.kind ~= "test" },
 		{ CANCEL or "Cancel", function() Actions.Close() end })
 end
@@ -693,11 +693,11 @@ local function IsBlocked(text)
 	local ok, secure = pcall(IsSecureCmd, command)
 	return (ok and secure) and true or false
 end
-WD.IsBlocked = IsBlocked
+CD.IsBlocked = IsBlocked
 
 function Actions.Run(text)
 	if IsBlocked(text) then
-		talk.status:SetText("|cffff6666WhisperDeck doesn't run combat or protected commands.|r")
+		talk.status:SetText("|cffff6666Chatterdeck doesn't run combat or protected commands.|r")
 		return
 	end
 	if text ~= talk.heard then
@@ -725,7 +725,7 @@ function Actions.Send()
 		return
 	end
 	if target.kind == "chat" or target.kind == "whisper" then
-		WhisperDeckDB.last = {
+		ChatterdeckDB.last = {
 			kind = target.kind, chatType = target.chatType, channel = target.channel,
 			name = target.name, label = target.label,
 		}
@@ -756,7 +756,7 @@ box:SetScript("OnTextChanged", function(self)
 			talk.words.said = nil
 		end
 		self:SetText(text)
-		WhisperDeckDB.serviceSeen = true   -- the service answered: no setup note
+		ChatterdeckDB.serviceSeen = true   -- the service answered: no setup note
 		if state == "waiting" then Actions.Review() end
 		return
 	end
@@ -784,7 +784,7 @@ local function ShowChoose()
 	for _, b in ipairs(choose.buttons) do b:Hide() end
 	local list = ChannelTargets()
 	list[#list + 1] = { kind = "whisperMenu", label = (WHISPER or "Whisper") .. "..." }
-	local last = WhisperDeckDB.last
+	local last = ChatterdeckDB.last
 	if last and last.kind == "whisper" then
 		table.insert(list, 1, {
 			kind = "whisper", name = last.name, label = last.label,
@@ -810,7 +810,7 @@ local function ShowChoose()
 		b:SetText(string.format("|cff%02x%02x%02x%s|r", r * 255, g * 255, bl * 255, t.short or t.label))
 		b:SetScript("OnClick", function()
 			if t.kind == "whisperMenu" then
-				WD.ShowWhisper()
+				CD.ShowWhisper()
 			else
 				PickTarget(t)
 			end
@@ -818,7 +818,7 @@ local function ShowChoose()
 		b:Show()
 	end
 	local rows = math.ceil(#list / 2)
-	local setup = not WhisperDeckDB.serviceSeen
+	local setup = not ChatterdeckDB.serviceSeen
 	choose.setup:SetShown(setup)
 	ShowPage("choose", "Speak to", rows * (BUTTON_HEIGHT + 6) + (setup and 40 or 0))
 end
@@ -853,8 +853,8 @@ local function Row(i)
 	return r
 end
 
--- friends and allies are only passed in by /wd demo (made-up names).
-function WD.ShowWhisper(friends, allies)
+-- friends and allies are only passed in by /chatter demo (made-up names).
+function CD.ShowWhisper(friends, allies)
 	SetState("whisper")
 	whisper.back:SetScript("OnClick", function() ShowChoose() end)
 	for _, r in ipairs(whisper.rows) do r:Hide() end
@@ -923,7 +923,7 @@ ticker:SetScript("OnUpdate", function()
 		if elapsed >= REPLY_TIMEOUT then EndDrain() end
 		return
 	end
-	if state == "starting" then WD.CheckReady() end
+	if state == "starting" then CD.CheckReady() end
 	if rec.on and (state == "choose" or state == "whisper") then
 		if GetTime() - rec.armedAt >= ARM_TIMEOUT then
 			-- Still picking after a while: turn the mic off. Picking a channel
@@ -993,9 +993,9 @@ local function ExportCommands()
 	end)
 	table.sort(all)
 	table.sort(fromAddons)
-	WhisperDeckDB.commands = table.concat(all, " ")
-	WhisperDeckDB.addonCommands = table.concat(fromAddons, " ")
-	WhisperDeckDB.blockedCommands = table.concat(blocked, " ")
+	ChatterdeckDB.commands = table.concat(all, " ")
+	ChatterdeckDB.addonCommands = table.concat(fromAddons, " ")
+	ChatterdeckDB.blockedCommands = table.concat(blocked, " ")
 end
 
 local events = CreateFrame("Frame")
@@ -1011,7 +1011,7 @@ for _, e in ipairs({ "RECENT_ALLIES_DATA_READY", "RECENT_ALLIES_CACHE_UPDATE" })
 end
 events:SetScript("OnEvent", function(_, event, arg1)
 	if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
-		WhisperDeckDB = WhisperDeckDB or {}
+		ChatterdeckDB = ChatterdeckDB or {}
 	elseif event == "PLAYER_LOGIN" then
 		PlaceMic()
 		Quiet.Off()  -- a reload or crash in the middle of a recording
@@ -1028,18 +1028,18 @@ events:SetScript("OnEvent", function(_, event, arg1)
 			events.refreshSet = true
 			C_Timer.After(0.3, function()
 				events.refreshSet = false
-				if state == "whisper" then WD.ShowWhisper() end
+				if state == "whisper" then CD.ShowWhisper() end
 			end)
 		end
 	end
 end)
 
-SLASH_WHISPERDECK1 = "/whisperdeck"
-SLASH_WHISPERDECK2 = "/wd"
-SlashCmdList.WHISPERDECK = function(msg)
+SLASH_CHATTERDECK1 = "/chatterdeck"
+SLASH_CHATTERDECK2 = "/chatter"
+SlashCmdList.CHATTERDECK = function(msg)
 	msg = strtrim((msg or ""):lower())
 	if msg == "test" then
-		-- Wait a frame: the chat box still holds "/wd test" right now, and a
+		-- Wait a frame: the chat box still holds "/chatter test" right now, and a
 		-- chat box that loses focus while it has text stays open ("Say:").
 		C_Timer.After(0, function()
 			target = { kind = "test", label = "Voice service test" }
@@ -1052,31 +1052,31 @@ SlashCmdList.WHISPERDECK = function(msg)
 		PlaceMic()
 		mic:Show()
 	elseif msg:find("^demo") then
-		WD.Demo(msg:match("^demo%s*(%S*)"))
+		CD.Demo(msg:match("^demo%s*(%S*)"))
 	elseif msg == "sound" then
-		if WhisperDeckDB.gameSound == "on" then
-			WhisperDeckDB.gameSound = nil
+		if ChatterdeckDB.gameSound == "on" then
+			ChatterdeckDB.gameSound = nil
 			Print("game sound is muted while you speak.")
 		else
-			WhisperDeckDB.gameSound = "on"
+			ChatterdeckDB.gameSound = "on"
 			Print("game sound stays on while you speak.")
 		end
 	elseif msg == "hide" then
 		mic:Hide()
 	else
 		Print("click the microphone by the chat box to speak a message.")
-		Print("/wd test - check that the voice service on your Deck answers")
-		Print("/wd sound - mute game sound while you speak, or not (muted by default)")
-		Print("/wd hide, /wd show - hide or show the microphone button")
+		Print("/chatter test - check that the voice service on your Deck answers")
+		Print("/chatter sound - mute game sound while you speak, or not (muted by default)")
+		Print("/chatter hide, /chatter show - hide or show the microphone button")
 	end
 end
 
 ------------------------------------------------------------------------------
--- /wd demo <page>: the panel with made-up names and text, for screenshots.
+-- /chatter demo <page>: the panel with made-up names and text, for screenshots.
 -- Nothing is recorded or sent: the buttons only close the panel.
 ------------------------------------------------------------------------------
 
-function WD.Demo(page)
+function CD.Demo(page)
 	local close = function() panel:Hide(); SetState("idle") end
 	panel:ClearAllPoints()
 	panel:SetPoint("BOTTOMLEFT", mic, "TOPLEFT", 0, 6)
@@ -1084,7 +1084,7 @@ function WD.Demo(page)
 	box:ClearFocus()
 	talk.words:Hide()
 	if page == "whisper" then
-		WD.ShowWhisper({
+		CD.ShowWhisper({
 			{ kind = "whisper", name = "Bold-Bear", label = "Bold Bear", detail = "Ironforge" },
 			{ kind = "whisper", name = "Mira-Dawn", label = "Mira Dawn", detail = "Wetlands" },
 			{ kind = "bnet", id = 0, label = "Sunny", detail = "Kael Swift" },

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Uninstall Chatterdeck
+Comment=Remove Chatterdeck and put the microphone back the way it was
+Icon=edit-delete
+Type=Application
+Terminal=false
+Exec=konsole -e bash -c "curl -fsSL https://raw.githubusercontent.com/yblock/Chatterdeck/main/installer/uninstall.sh -o /tmp/chatterdeck-uninstall.sh && bash /tmp/chatterdeck-uninstall.sh; echo; read -n 1 -s -r -p 'Press any key to close this window.'"

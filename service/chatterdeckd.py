@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""WhisperDeck voice service.
+"""Chatterdeck voice service.
 
 Watches WoW's Screenshots folder for the addon's signal screenshots (a strip of
 colored squares in the top-left corner), records the microphone between
 "start" and "stop", transcribes with a local whisper.cpp server, and types the
 words into the game through a virtual keyboard, ending with "~".
 
-Runs inside the WhisperDeck container; see Containerfile and install.sh.
+Runs inside the Chatterdeck container; see Containerfile and install.sh.
 """
 
 import collections
@@ -482,7 +482,7 @@ def ascii_only(text):
 class Keyboard:
     def __init__(self):
         keys = set(PLAIN.values()) | set(SHIFTED.values()) | {e.KEY_LEFTSHIFT, e.KEY_ENTER}
-        self.ui = UInput({e.EV_KEY: sorted(keys)}, name="WhisperDeck keyboard")
+        self.ui = UInput({e.EV_KEY: sorted(keys)}, name="Chatterdeck keyboard")
         time.sleep(1.0)  # give the compositor time to pick the new device up
 
     def tap(self, code, shift=False):
@@ -545,7 +545,7 @@ def wait_for_whisper():
 def main():
     global MIC, COMMANDS
     COMMANDS = Commands(WOW_DIR, os.environ.get("STATE_DIR", "/config"))
-    log("WhisperDeck service starting; watching", SHOT_DIR)
+    log("Chatterdeck service starting; watching", SHOT_DIR)
     MIC = MicGate()
     COMMANDS.refresh(force=True)
     log(f"knows {len(COMMANDS.known)} slash commands, {len(COMMANDS.addon)} from addons")
@@ -617,7 +617,7 @@ def main():
                         COMMANDS.remember(job["heard"])
                         job["heard"] = ""
                 elif cmd == "ping":
-                    kb.type_line("WhisperDeck voice service is ready.")
+                    kb.type_line("Chatterdeck voice service is ready.")
         if rec.active and time.time() - rec.started > MAX_SECONDS:
             with lock:
                 log(f"no stop after {MAX_SECONDS} s: mic off")
