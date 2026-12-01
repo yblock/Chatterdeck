@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Chatterdeck is now on Wago Addons, and the Wago app recognizes it. Nothing else changed.
+
 ## 0.2.0
 
 - **WhisperDeck is now Chatterdeck.** The old name was already taken on
