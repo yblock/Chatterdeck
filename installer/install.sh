@@ -108,6 +108,8 @@ if [ "${WD_BUILD:-0}" = "1" ]; then
     ok "built here"
 elif podman pull "$IMAGE"; then
     ok "$IMAGE"
+elif podman image exists "$IMAGE"; then
+    warn "couldn't check for a newer service; keeping the one already on this Deck"
 else
     warn "couldn't download the service; building it here instead (about 10 minutes)"
     IMAGE="localhost/whisperdeck:latest"
