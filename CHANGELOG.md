@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+- Until the voice service has answered once, the channel picker says the
+  addon needs it, with where to get it (for anyone who installs the addon by
+  itself, for example from CurseForge).
+- An icon for the game's addon list.
+
 ## 0.1.1
 
 - The voice service is now downloaded ready-made (about 350 MB) instead of

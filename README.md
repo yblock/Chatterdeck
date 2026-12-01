@@ -96,6 +96,15 @@ The service image is built by GitHub Actions (`.github/workflows/image.yml`)
 from `service/`. To build it on the Deck instead: `WD_BUILD=1 bash
 installer/install.sh` from a clone of this repository (about 10 minutes).
 
+## Tools
+
+`tools/` holds what's used to build and check WhisperDeck on a PC:
+`check_lua.py` (Lua syntax), `test_matcher.py` and `test_signals.py` (the
+service's command matching and signal reading), `test_clips_on_deck.sh` (the
+spoken clips in `tools/clips` through a running Deck), `make_icon.py`,
+`make_collage.py` (README screenshots from `/wd demo` views) and
+`build_zip.py` (the addon zip for addon sites).
+
 ## Credits
 
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT) and OpenAI's

@@ -2,8 +2,10 @@
 ## Title: WhisperDeck
 ## Notes: Voice-to-text chat for the Steam Deck. A microphone button by the chat box records you, a voice service on your Steam Deck writes out what you said, and you send it to the channel or friend you picked.
 ## Author: BorkMcGork
-## Version: 0.1.1
+## Version: 0.1.2
 ## Category: Chat
+## IconTexture: Interface\AddOns\WhisperDeck\Media\icon
+## X-Website: https://github.com/yblock/WhisperDeck
 ## SavedVariables: WhisperDeckDB
 
 WhisperDeck.lua

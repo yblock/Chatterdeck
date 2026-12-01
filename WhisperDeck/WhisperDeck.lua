@@ -382,6 +382,14 @@ end
 
 local choose = NewPage("choose")
 choose.buttons = {}
+-- Shown until the voice service has answered once, for anyone who installed
+-- the addon without it (from an addon site, or on a PC).
+choose.setup = choose:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+choose.setup:SetPoint("BOTTOMLEFT", 2, 0)
+choose.setup:SetPoint("BOTTOMRIGHT", -2, 0)
+choose.setup:SetJustifyH("LEFT")
+choose.setup:SetText("Needs the WhisperDeck voice service on your Steam Deck. "
+	.. "Install it from |cffffffffgithub.com/yblock/WhisperDeck|r")
 
 ---------------------------------------------------------------- whisper page
 
@@ -748,6 +756,7 @@ box:SetScript("OnTextChanged", function(self)
 			talk.words.said = nil
 		end
 		self:SetText(text)
+		WhisperDeckDB.serviceSeen = true   -- the service answered: no setup note
 		if state == "waiting" then Actions.Review() end
 		return
 	end
@@ -809,7 +818,9 @@ local function ShowChoose()
 		b:Show()
 	end
 	local rows = math.ceil(#list / 2)
-	ShowPage("choose", "Speak to", rows * (BUTTON_HEIGHT + 6))
+	local setup = not WhisperDeckDB.serviceSeen
+	choose.setup:SetShown(setup)
+	ShowPage("choose", "Speak to", rows * (BUTTON_HEIGHT + 6) + (setup and 40 or 0))
 end
 
 local function Header(i, text)
