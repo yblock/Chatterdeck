@@ -269,6 +269,16 @@ local function TargetTitle(target)
 	return WHISPER and (WHISPER .. ": " .. target.label) or ("Whisper: " .. target.label)
 end
 
+-- A send the game refuses raises no Lua error: it only fires one of these
+-- events, during the call. Without this the panel closed as if it had worked.
+local sendBlocked = false
+local blockWatch = CreateFrame("Frame")
+blockWatch:RegisterEvent("ADDON_ACTION_BLOCKED")
+blockWatch:RegisterEvent("ADDON_ACTION_FORBIDDEN")
+blockWatch:SetScript("OnEvent", function(_, _, addon)
+	if addon == ADDON_NAME then sendBlocked = true end
+end)
+
 local function SendTo(target, text)
 	if C_RestrictedActions and Enum.AddOnRestrictionType and
 		Try(C_RestrictedActions.IsAddOnRestrictionActive, Enum.AddOnRestrictionType.Chat) then
@@ -276,6 +286,7 @@ local function SendTo(target, text)
 	end
 	local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
 	local ok, err
+	sendBlocked = false
 	if target.kind == "chat" then
 		ok, err = pcall(send, text, target.chatType, nil, target.channel)
 	elseif target.kind == "whisper" then
@@ -285,6 +296,7 @@ local function SendTo(target, text)
 		ok, err = pcall(bnSend, target.id, text)
 	end
 	if not ok then return false, tostring(err) end
+	if sendBlocked then return false, "The game blocked that. Tap Send." end
 	return true
 end
 
@@ -741,7 +753,7 @@ end
 
 -- The service types the words and then "~", which marks the end. (Not Enter:
 -- once this box lets go of the keyboard, a leftover Enter would open the
--- game's chat box.) In review, your own Enter (a new line) sends.
+-- game's chat box.)
 box:SetScript("OnTextChanged", function(self)
 	local text = self:GetText() or ""
 	if text:find("~", 1, true) then
@@ -762,6 +774,11 @@ box:SetScript("OnTextChanged", function(self)
 	end
 	if not text:find("[\r\n]") then return end
 	self:SetText((text:gsub("[\r\n]+", " ")))
+end)
+-- In review, your own Enter sends. It has to happen here: the game only lets an
+-- addon send chat during a real key press or tap, and OnTextChanged runs after
+-- the key press is over, so a send from there is blocked.
+box:SetScript("OnEnterPressed", function()
 	if state == "review" then Actions.Send() end
 end)
 box:SetScript("OnEscapePressed", function() Actions.Close() end)

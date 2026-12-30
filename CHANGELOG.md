@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- Fixed: pressing Enter to send a message you had checked gave an "Interface
+  action failed because of an AddOn" error, and the message was never sent.
+- If the game ever refuses a message, the panel now stays open with your text
+  and says so, instead of closing as if it had been sent.
+
 ## 0.2.1
 
 - Chatterdeck is now on Wago Addons, and the Wago app recognizes it. Nothing else changed.
